@@ -12,12 +12,8 @@ jobs:
     steps:
       - name: Get the code
         uses: actions/checkout@v7
-      - name: Get Python
-        uses: actions/setup-python@v7
-        with:
-          python-version: "3.14"
-      - name: Install the tools
-        run: pip install -r requirements-dev.txt
+      - name: Set up the shop
+        uses: ./.github/actions/setup-app
       - name: Check the style
         run: ruff check .
 
@@ -27,11 +23,7 @@ jobs:
     steps:
       - name: Get the code
         uses: actions/checkout@v7
-      - name: Get Python
-        uses: actions/setup-python@v7
-        with:
-          python-version: "3.14"
-      - name: Install the tools
-        run: pip install -r requirements-dev.txt
+      - name: Set up the shop
+        uses: ./.github/actions/setup-app
       - name: Run the tests
         run: pytest

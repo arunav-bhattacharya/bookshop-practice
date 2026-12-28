@@ -28,12 +28,8 @@ jobs:
     steps:
       - name: Get the code
         uses: actions/checkout@v7
-      - name: Get Python
-        uses: actions/setup-python@v7
-        with:
-          python-version: "3.14"
-      - name: Install the tools
-        run: pip install -r requirements-dev.txt
+      - name: Set up the shop
+        uses: ./.github/actions/setup-app
       - name: Run the tests
         run: pytest
       - name: Pack the shop
@@ -44,26 +40,17 @@ jobs:
           name: package
           path: bookshop-${{ needs.version.outputs.version }}.tar.gz
 
-  deploy:
+  test-server:
     needs: [version, build]
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    env:
-      VERSION: ${{ needs.version.outputs.version }}
-    steps:
-      - name: Get the code
-        uses: actions/checkout@v7
-      - name: Get the package
-        uses: actions/download-artifact@v8
-        with:
-          name: package
-      - name: Deploy
-        id: deploy
-        timeout-minutes: 5
-        env:
-          DISCOUNT: "10"
-          BREAK: ${{ inputs.break-deploy }}
-        run: ./deploy.sh "$VERSION"
-      - name: Ring the alarm
-        if: failure() && steps.deploy.outcome == 'failure'
-        run: ./alarm.sh "Version $VERSION did not start"
+    uses: ./.github/workflows/deploy-to.yml
+    with:
+      server: test
+      version: ${{ needs.version.outputs.version }}
+      break-deploy: ${{ inputs.break-deploy }}
+
+  shop:
+    needs: [version, test-server]
+    uses: ./.github/workflows/deploy-to.yml
+    with:
+      server: shop
+      version: ${{ needs.version.outputs.version }}
