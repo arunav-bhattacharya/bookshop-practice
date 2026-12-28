@@ -4,10 +4,10 @@ import sys
 DISCOUNT = 0.05
 
 
-def to_pay(price):
+def price_to_pay(price):
     return round(price * (1 - DISCOUNT), 2)
 
 
 if __name__ == "__main__":
     price = float(sys.argv[1])
-    print(f"A book of {price:.2f} euros costs {to_pay(price):.2f} euros.")
+    print(f"A book of {price:.2f} euros costs {price_to_pay(price):.2f} euros.")
