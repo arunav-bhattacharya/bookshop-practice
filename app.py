@@ -1,12 +1,15 @@
-from discount import reduced
 from http.server import BaseHTTPRequestHandler, HTTPServer
+
+from discount import reduced
 
 BOOKS = {"Harbour Lights": 20.00, "The Night Train": 15.00}
 
 
 def page():
-    lines = [f"{name}: {price:.2f}, now {reduced(price):.2f} dollars"
-             for name, price in BOOKS.items()]
+    lines = [
+        f"{name}: {price:.2f}, now {reduced(price):.2f} dollars"
+        for name, price in BOOKS.items()
+    ]
     return "Bookshop\n" + "\n".join(lines) + "\n"
 
 

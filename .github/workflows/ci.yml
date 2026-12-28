@@ -1,9 +1,11 @@
 name: ci
-on: push
+on:
+  push:
+    branches: [main]
+  pull_request:
 jobs:
-  test:
+  check:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
     steps:
       - name: Get the code
         uses: actions/checkout@v7
@@ -13,5 +15,9 @@ jobs:
           python-version: "3.14"
       - name: Install the tools
         run: pip install -r requirements-dev.txt
+      - name: Build the image
+        run: docker build -t bookshop:ci .
       - name: Run the tests
         run: pytest
+      - name: Check the style
+        run: ruff check .
