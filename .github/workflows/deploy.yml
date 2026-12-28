@@ -59,11 +59,11 @@ jobs:
           name: package
       - name: Deploy
         id: deploy
-        timeout-minutes: 5
+        timeout-minutes: 1
         env:
           DISCOUNT: "10"
           BREAK: ${{ inputs.break-deploy }}
-        run: ./deploy.sh "$VERSION"
+        run: sleep 300 && ./deploy.sh "$VERSION"
       - name: Ring the alarm
         if: failure() && steps.deploy.outcome == 'failure'
         run: ./alarm.sh "Version $VERSION did not start"
