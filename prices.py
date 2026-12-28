@@ -1,7 +1,7 @@
 """The prices of the Bookshop, in euros."""
 import sys
 
-DISCOUNT = 0
+DISCOUNT = 0.05
 
 
 def to_pay(price):
