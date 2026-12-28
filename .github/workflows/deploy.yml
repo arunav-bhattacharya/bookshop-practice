@@ -50,5 +50,5 @@ jobs:
           BREAK: ${{ inputs.break-deploy }}
         run: ./deploy.sh
       - name: Ring the alarm
-        if: steps.deploy.outcome == 'failure'
+        if: failure() && steps.deploy.outcome == 'failure'
         run: ./alarm.sh "The deploy failed"
