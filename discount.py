@@ -1,4 +1,4 @@
-PERCENT = 20
+PERCENT = 10
 
 
 def reduced(price):
