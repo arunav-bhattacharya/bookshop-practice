@@ -1,7 +1,4 @@
-import os
-
-# each server gives this setting to the shop
-PERCENT = int(os.environ["DISCOUNT"])
+PERCENT = 10
 
 
 def reduced(price):

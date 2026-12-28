@@ -1,8 +1,3 @@
-__pycache__/
 .venv/
-.pytest_cache/
-.ruff_cache/
-server/
-*.tar.gz
-page.txt
-shop.log
+__pycache__/
+.DS_Store
