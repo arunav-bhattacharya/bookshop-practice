@@ -67,3 +67,16 @@ jobs:
       - name: Ring the alarm
         if: failure() && steps.deploy.outcome == 'failure'
         run: ./alarm.sh "Version $VERSION did not start"
+
+  alarm:
+    needs: [version, build, deploy]
+    if: failure()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+      - name: Ring the alarm
+        run: ./alarm.sh "The deploy of $VERSION failed"
