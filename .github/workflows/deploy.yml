@@ -9,9 +9,22 @@ on:
 permissions:
   contents: read
 jobs:
+  version:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.make.outputs.version }}
+    steps:
+      - name: Make the version
+        id: make
+        run: echo "version=1.4.0-ci.${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+
   build:
+    needs: version
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
     steps:
       - name: Get the code
         uses: actions/checkout@v7
@@ -24,17 +37,19 @@ jobs:
       - name: Run the tests
         run: pytest
       - name: Pack the shop
-        run: tar -czf bookshop.tar.gz app.py discount.py
+        run: tar -czf "bookshop-$VERSION.tar.gz" app.py discount.py
       - name: Keep the package
         uses: actions/upload-artifact@v7
         with:
           name: package
-          path: bookshop.tar.gz
+          path: bookshop-${{ needs.version.outputs.version }}.tar.gz
 
   deploy:
-    needs: build
+    needs: [version, build]
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
     steps:
       - name: Get the code
         uses: actions/checkout@v7
@@ -48,7 +63,7 @@ jobs:
         env:
           DISCOUNT: "10"
           BREAK: ${{ inputs.break-deploy }}
-        run: ./deploy.sh
+        run: ./deploy.sh "$VERSION"
       - name: Ring the alarm
         if: failure() && steps.deploy.outcome == 'failure'
-        run: ./alarm.sh "The deploy failed"
+        run: ./alarm.sh "Version $VERSION did not start"
