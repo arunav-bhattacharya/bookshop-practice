@@ -2,6 +2,8 @@
   ansible.builtin.template:
     src: mail.env.j2
     dest: /etc/parcelpost/mail.env
+    mode: "0600"
+  diff: false
   notify: Restart the mail service
 
 - name: The mail service runs

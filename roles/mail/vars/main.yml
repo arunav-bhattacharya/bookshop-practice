@@ -1,3 +1,2 @@
 # The fixed values of this role.
 mail_service: mailer
-mail_host: mail-old.parcelpost.example
