@@ -1,0 +1,9 @@
+on: pull_request
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: pipx install ansible-lint
+      - run: echo no-real-password > .vault_pass
+      - run: ansible-lint
